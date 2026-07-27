@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="output.css">
+    <title>Document</title>
+</head>
+<body>
+    <section>
+        <div class="flex justify-center ">
+            <div class="w-screen lg:m-20 lg:p-10 sm:m-5 sm:p-2  bg-amber-50 rounded-xl shawdow-black shadow-2xl">
+                <div id="item1" class="item  m-10 p-5  bg-blue-100 rounded-md flex justify-between items-center">
+                    <div id="left" class="flex items-center">
+                        <div class="w-30"><img src="product image/phone-1.jpg" class="rounded-lg"></div>
+                        <p class="text-2xl capitalize font-bold ml-6">holululu phone pro max</p>
+
+                    </div>
+                    <div id="right" class="flex items-center">
+                        <div id="counter" class="flex items-center text-xl ml-6">
+                            <button class="p-5" id="plusbtn1" >+</button>
+                            <h1 class="text-xl rounded-lg bg-amber-200 px-5 py-3.5" id="itemcount1"><span id="itemcount1">0</span></h1>
+                            <button class="p-5" id="minusbtn1">-</button>
+                        </div>
+                        <h1 class="text-2xl font-bold ml-6">$<span id="price1">120</span></h1>
+                        <button class="w-12 mx-6"><img src="product image/cross.png" alt="" id="cross1"></button>
+                    </div>
+                </div>
+                <div id="item2" class="item m-10 p-5 bg-blue-100 rounded-md flex justify-between items-center">
+                    <div id="left" class="flex items-center">
+                        <div class="w-30"><img src="product image/phone-2.webp" class="rounded-lg"></div>
+                        <p class="text-2xl capitalize font-bold ml-6">holululu phone pro max</p>
+
+                    </div>
+                    <div id="right" class="flex items-center">
+                        <div id="counter" class="flex items-center text-xl ml-6">
+                            <button class="p-5" id="plusbtn2">+</button>
+                            <h1 class="text-xl rounded-lg bg-amber-200 px-5 py-3.5" id="itemcount2"><span>0</span></h1>
+                            <button class="p-5" id="minusbtn2">-</button>
+                        </div>
+                        <h1 class="text-2xl font-bold ml-6">$<span id="price2">220</span></h1>
+                        <button class="w-12 mx-6" id="cross2"><img src="product image/cross.png" alt=""></button>
+                    </div>
+                </div>
+                <div id="item3" class="item m-10 p-5 bg-blue-100 rounded-md flex justify-between items-center">
+                    <div id="left" class="flex items-center">
+                        <div class="w-30"><img src="product image/product-3.avif" class="rounded-lg"></div>
+                        <p class="text-2xl capitalize font-bold ml-6">holululu phone pro max</p>
+
+                    </div>
+                    <div id="right" class="flex items-center">
+                        <div id="counter" class="flex items-center text-xl ml-6">
+                            <button class="p-5" id="plusbtn3">+</button>
+                            <h1 class="text-xl rounded-lg bg-amber-200 px-5 py-3.5" id="itemcount3"><span>0</span></h1>
+                            <button class="p-5" id="minusbtn3">-</button>
+                        </div>
+                        <h1 class="text-2xl font-bold ml-6">$<span id="price3">320</span></h1>
+                        <button class="w-12 mx-6"><img src="product image/cross.png" alt="" id="cross3"></button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="flex justify-center ">
+            <div class="w-screen lg:mx-20 lg:p-10 sm:m-5 sm:p-2  bg-amber-50 rounded-xl shawdow-black shadow-2xl">
+                <p class=" text-center text-2xl text-red-500 font-serif uppercase">total price : $<span id="total">00</span></p>
+            </div>
+        </div>
+    </section>
+
+
+    <script>
+        document.getElementById("plusbtn1").addEventListener("click",function(){
+            var curCount=parseFloat(document.getElementById("itemcount1").innerText);
+            curCount++;
+            document.getElementById("itemcount1").innerHTML=curCount;
+            totalprice()
+        })
+        document.getElementById("plusbtn2").addEventListener("click",function(){
+            var curCount=parseFloat(document.getElementById("itemcount2").innerText);
+            curCount++;
+            document.getElementById("itemcount2").innerHTML=curCount;
+            totalprice()
+        })
+        document.getElementById("plusbtn3").addEventListener("click",function(){
+            var curCount=parseFloat(document.getElementById("itemcount3").innerText);
+            curCount++;
+            document.getElementById("itemcount3").innerHTML=curCount;
+            totalprice()
+        })
+        document.getElementById("minusbtn1").addEventListener("click",function(){
+            var curCount=parseFloat(document.getElementById("itemcount1").innerText);
+            curCount--;
+            document.getElementById("itemcount1").innerHTML=curCount;
+            totalprice()
+        })
+        document.getElementById("minusbtn2").addEventListener("click",function(){
+            var curCount=parseFloat(document.getElementById("itemcount2").innerText);
+            curCount--;
+            document.getElementById("itemcount2").innerHTML=curCount;
+            totalprice()
+        })
+        document.getElementById("minusbtn3").addEventListener("click",function(){
+            var curCount=parseFloat(document.getElementById("itemcount3").innerText);
+            curCount--;
+            document.getElementById("itemcount3").innerHTML=curCount;
+            totalprice()
+        })
+        document.getElementById("cross1").addEventListener("click",function(){
+            document.getElementById("item1").style.display="none";
+            document.getElementById("itemcount1").innerText=0;
+            totalprice();
+        })
+        document.getElementById("cross2").addEventListener("click",function(){
+            document.getElementById("item2").style.display="none";
+             document.getElementById("itemcount2").innerText=0;
+            totalprice();
+        })
+        document.getElementById("cross3").addEventListener("click",function(){
+            document.getElementById("item3").style.display="none";
+             document.getElementById("itemcount3").innerText=0;
+            totalprice();
+        })
+
+        function totalprice()
+        {
+            const price1=parseFloat(document.getElementById("price1").innerText);
+            const price2=parseFloat(document.getElementById("price2").innerText);
+            const price3=parseFloat(document.getElementById("price3").innerText);
+            const itemcount1=parseFloat(document.getElementById("itemcount1").innerText);
+            const itemcount2=parseFloat(document.getElementById("itemcount2").innerText);
+            const itemcount3=parseFloat(document.getElementById("itemcount3").innerText);
+            document.getElementById("total").innerText=price1*itemcount1+price2*itemcount2+price3*itemcount3;
+        } 
+    </script>
+</body>
+</html>
+
